@@ -3,105 +3,114 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Rifa Virtual - Gana un Celular</title>
+  <title>Rifa Virtual — Gana un Celular</title>
   <style>
     :root{
-      --bg:#f7fafc; --card:#fff; --accent:#0b6b8f;
-      --ok:#2ecc71; --reserved:#f1c40f; --paid:#3498db; --text:#222;
+      --bg:#f3f6f8; --card:#ffffff; --accent:#0b6b8f;
+      --available:#eef3f7; --reserved:#fff7e6; --paid:#e8fdf1;
+      --text:#1f2937;
     }
-    body{font-family:system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:18px;}
-    header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-    h1{margin:0;font-size:20px;color:var(--accent)}
-    .info{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06);flex:1;margin-top:12px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px;margin-top:12px}
-    .num{background:#eef2f3;border-radius:8px;padding:10px;font-weight:700;text-align:center;cursor:pointer;user-select:none}
-    .num.available{background:#f0fff4;border:2px solid #b6f0c6}
-    .num.reserved{background:linear-gradient(180deg,#fff6e6,#ffe6a8);border:2px solid #ffd36b}
-    .num.paid{background:linear-gradient(180deg,#e8f6ff,#cfeaff);border:2px solid #9fd6ff}
-    .num.disabled{opacity:0.6;cursor:not-allowed}
-    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:22px;}
+    .wrap{max-width:1100px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    h1{color:var(--accent);margin:0 0 6px 0;font-size:26px}
+    .lead{color:#334155;margin:4px 0 12px 0}
+    .intro{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06);margin-top:12px}
+    .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:16px}
+    .ticket{background:var(--available);border-radius:8px;padding:8px;text-align:center;font-weight:700;cursor:pointer;user-select:none;border:1px solid rgba(15,23,42,0.06);position:relative;min-height:72px;display:flex;flex-direction:column;justify-content:center}
+    .ticket .num{font-size:16px;margin-bottom:6px}
+    .ticket .meta{font-size:12px;color:#475569}
+    .ticket.reserved{background:var(--reserved);border:2px solid #ffd36b}
+    .ticket.paid{background:var(--paid);border:2px solid #8be0b9}
+    .ticket.disabled{opacity:0.85;cursor:default}
+    .ticket .buyer{position:absolute;left:8px;bottom:6px;font-size:11px;color:#0f172a}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
     .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
-    .btn.secondary{background:#6b7280}
-    #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.5)}
-    .card{width:360px;max-width:94%;background:white;padding:16px;border-radius:10px}
-    label{display:block;margin-top:8px;font-size:13px;color:#555}
-    input,select{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #ddd}
-    .small{font-size:13px;color:#555;margin-top:8px}
-    footer{margin-top:16px;font-size:13px;color:#666}
-    .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-    .stat{background:white;padding:8px;border-radius:8px;min-width:120px;box-shadow:0 6px 14px rgba(0,0,0,0.04)}
-    .whatsapp{background:#25D366;border-radius:8px;padding:8px 12px;color:white;text-decoration:none;display:inline-block}
-    .badge{font-weight:700}
+    .btn.ghost{background:#fff;border:1px solid #e2e8f0;color:var(--text)}
+    #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);z-index:40}
+    .panel{width:420px;max-width:94%;background:white;padding:18px;border-radius:10px}
+    label{display:block;margin-top:10px;font-size:13px;color:#334155}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e2e8f0;margin-top:6px;font-size:14px}
+    .row{display:flex;gap:8px}
+    .small{font-size:13px;color:#475569;margin-top:8px}
+    footer{margin-top:18px;color:#64748b;font-size:13px}
+    .top-stats{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .stat{background:white;padding:10px;border-radius:8px;min-width:140px;box-shadow:0 6px 16px rgba(2,6,23,0.06)}
+    .icon-cell{font-size:22px;margin-bottom:6px}
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(5,1fr)}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+    }
   </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>🎟️ Rifa Virtual — Gana un Celular</h1>
-    <div class="small">Valor del número: <span class="badge">$20.000 COP</span> — Responsable: <strong>Carol Rodríguez & Alveiro Rodríguez</strong></div>
-    <div class="small">Juega con la <strong>Lotería de Medellín — Sorteo 31 de Octubre</strong>. Reglas: 1) Coincidencia exacta de 3 cifras = primer premio. 2) Coincidencia últimas 2 cifras = segunda probabilidad.</div>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🎟️ Rifa Virtual — Gana un Celular</h1>
+        <div class="lead">Valor del número: <strong>$20.000 COP</strong> — Responsables: <strong>Carol Rodríguez & Alveiro Rodríguez</strong></div>
+        <div class="small">Juega con la <strong>Lotería de Medellín — Sorteo 31 de Octubre</strong>. Reglas: 1) Coincidencia exacta de 3 cifras = primer premio. 2) Coincidencia últimas 2 cifras = segunda probabilidad.</div>
+      </div>
+      <div style="text-align:right">
+        <div class="small">Boletas totales: <strong>100 (000–099)</strong></div>
+        <div class="top-stats">
+          <div class="stat">Disponibles: <div id="cntAvail">0</div></div>
+          <div class="stat">Reservadas: <div id="cntRes">0</div></div>
+          <div class="stat">Pagadas: <div id="cntPaid">0</div></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>Selecciona una boleta (000–099). Al reservar completa tu formulario. Marca 'Pago recibido' para que la boleta quede como PAGADA.</div>
+        <div class="controls">
+          <button class="btn" id="btnExport">Exportar CSV</button>
+          <a id="waTemplate" class="btn ghost" target="_blank" rel="noopener">Enviar WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <footer>Nota: Para confirmar el ganador use la Lotería de Medellín (31-Oct). Mantén control de pagos y confirma con el comprador.</footer>
   </div>
 
-  <div style="text-align:right">
-    <div class="small">Boletas totales: <strong>100 (000–099)</strong></div>
-    <div class="small">Precio: <strong>$20.000</strong></div>
-  </div>
-</header>
+  <!-- Modal -->
+  <div id="modal">
+    <div class="panel" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Reservar boleta</h3>
+      <div class="small" id="modalNumberDesc"></div>
 
-<section class="info">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div>
-      <div class="small">Selecciona un número disponible. Al reservar aparecerá tu nombre y tu número quedará <em>reservado</em> hasta que el admin marque como <em>pagado</em>.</div>
+      <label>Nombre y Apellidos</label>
+      <input id="inpName" placeholder="Ej: Juan Pérez">
+
+      <label>Dirección</label>
+      <input id="inpAddress" placeholder="Dirección">
+
+      <label>Teléfono / WhatsApp</label>
+      <input id="inpPhone" placeholder="Ej: 3001234567">
+
+      <label style="margin-top:8px"><input type="checkbox" id="inpPaid"> Pago recibido (marcar si ya pagó)</label>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">
+        <button class="btn ghost" id="btnCancel">Cancelar</button>
+        <button class="btn" id="btnSave">Guardar</button>
+      </div>
     </div>
-    <div>
-      <button class="btn" id="btnAdminToggle">Modo Admin</button>
-      <button class="btn secondary" id="btnExport">Exportar CSV (Admin)</button>
-    </div>
   </div>
 
-  <div class="stats" id="stats">
-    <div class="stat">Disponibles: <span id="cntAvailable">0</span></div>
-    <div class="stat">Reservados: <span id="cntReserved">0</span></div>
-    <div class="stat">Pagados: <span id="cntPaid">0</span></div>
-  </div>
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 
-  <div class="grid" id="gridNumbers" aria-live="polite"></div>
-</section>
-
-<!-- Modal reservar / ver -->
-<div id="modal">
-  <div class="card" role="dialog" aria-modal="true">
-    <div id="modalTitle" style="font-weight:800">Reservar número</div>
-    <div class="small" id="selNumberDesc"></div>
-
-    <label>Tu nombre</label>
-    <input id="inpName" placeholder="Nombre completo">
-
-    <label>Tu WhatsApp (opcional)</label>
-    <input id="inpPhone" placeholder="Ej: 3001234567">
-
-    <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
-      <button class="btn secondary" id="btnCancel">Cancelar</button>
-      <button class="btn" id="btnConfirm">Confirmar reserva</button>
-    </div>
-    <div class="small">Después de reservar, podrás enviar un mensaje por WhatsApp para notificar el pago.</div>
-  </div>
-</div>
-
-<footer>
-  <div class="small">Nota: Para que la rifa sea válida, el ganador será determinado con la Lotería de Medellín del 31 de Octubre. El administrador debe confirmar que el pago fue recibido para marcar como <strong>Pagado</strong>.</div>
-  <div style="margin-top:8px"><a id="waLink" class="whatsapp" target="_blank" rel="noopener">Enviar WhatsApp para reservar</a></div>
-</footer>
-
-<!-- Firebase compat (usa la versión indicada) -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
-
-<script>
-/* ===========================
-  CONFIGURACIÓN: reemplaza estos datos
-  - Crea tu proyecto en Firebase y pega la config aquí
-=========================== */
+  <script>
+/* ============================
+  REEMPLAZA ESTO con tu Firebase config
+  (Console Firebase → Config de la app web)
+============================ */
 const firebaseConfig = {
   apiKey: "TU_API_KEY",
   authDomain: "TU_PROJECT_ID.firebaseapp.com",
@@ -111,235 +120,235 @@ const firebaseConfig = {
   appId: "XXXX"
 };
 
-// contraseña simple de admin (cámbiala)
-const ADMIN_PASSWORD = "miAdmin123"; // <- cambia esto antes de publicar
-
-/* ===========================
-  Inicializar Firebase
-=========================== */
+/* ============================
+  Inicialización Firebase
+============================ */
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-const numbersCol = db.collection('rifa_numbers');
+const col = db.collection('boletas_rifa'); // colección donde guardamos 000..099
 
-/* ===========================
-  Lógica principal
-=========================== */
-const grid = document.getElementById('gridNumbers');
+/* ============================
+  UI references
+============================ */
+const grid = document.getElementById('grid');
 const modal = document.getElementById('modal');
 const inpName = document.getElementById('inpName');
+const inpAddress = document.getElementById('inpAddress');
 const inpPhone = document.getElementById('inpPhone');
-const selNumberDesc = document.getElementById('selNumberDesc');
-const btnConfirm = document.getElementById('btnConfirm');
+const inpPaid = document.getElementById('inpPaid');
+const btnSave = document.getElementById('btnSave');
 const btnCancel = document.getElementById('btnCancel');
-const waLink = document.getElementById('waLink');
-const stats = {
-  available: document.getElementById('cntAvailable'),
-  reserved: document.getElementById('cntReserved'),
-  paid: document.getElementById('cntPaid')
-};
+const btnExport = document.getElementById('btnExport');
+const waTemplate = document.getElementById('waTemplate');
+const modalTitle = document.getElementById('modalTitle');
+const modalNumberDesc = document.getElementById('modalNumberDesc');
+const cntAvail = document.getElementById('cntAvail');
+const cntRes = document.getElementById('cntRes');
+const cntPaid = document.getElementById('cntPaid');
 
-let selectedNumber = null;
-let isAdminMode = false;
+let selected = null;
 
-/* Inicializar docs 000..099 si no existen */
-async function ensureNumbers() {
+/* ============================
+  Asegurar documentos 000..099 (se ejecuta una sola vez)
+============================ */
+async function ensureBoletas(){
   const batch = db.batch();
   for(let i=0;i<100;i++){
     const id = String(i).padStart(3,'0');
-    const docRef = numbersCol.doc(id);
-    // consultamos si existe
-    const snap = await docRef.get();
+    const ref = col.doc(id);
+    const snap = await ref.get();
     if(!snap.exists){
-      batch.set(docRef, {
+      batch.set(ref, {
         number: id,
-        status: 'available', // 'available' | 'reserved' | 'paid'
+        status: 'available', // available | reserved | paid
         buyerName: '',
+        buyerAddress: '',
         buyerPhone: '',
         reservedAt: null,
         paidAt: null
       });
     }
   }
-  await batch.commit();
+  try{
+    await batch.commit();
+  }catch(e){
+    // si batch vacío puede tirar error; ignorar
+    // console.warn('batch commit:', e);
+  }
 }
 
-/* Renderizar grid según snapshot */
-function renderGrid(docs){
+/* ============================
+  Renderizar grid desde snapshot
+============================ */
+function render(docs){
   grid.innerHTML = '';
-  let cntA=0,cntR=0,cntP=0;
-  docs.forEach(doc=>{
-    const d = doc.data();
+  let a=0,r=0,p=0;
+  docs.forEach(snap=>{
+    const d = snap.data();
     const div = document.createElement('div');
-    div.className = 'num';
-    let cls = 'available';
-    if(d.status === 'reserved') { cls = 'reserved'; cntR++; }
-    if(d.status === 'paid') { cls = 'paid'; cntP++; }
-    if(d.status === 'available') cntA++;
-    div.classList.add(cls);
-    if(d.status !== 'available') div.classList.add('disabled');
-    div.textContent = d.number;
-    div.title = (d.status === 'available') ? 'Disponible' : `${d.status.toUpperCase()} - ${d.buyerName || ''}`;
-    div.addEventListener('click', ()=>onNumberClick(d.number,d));
+    div.className = 'ticket';
+    if(d.status === 'reserved') div.classList.add('reserved');
+    if(d.status === 'paid') div.classList.add('paid','disabled');
+    if(d.status === 'available') div.classList.add('available');
+
+    div.innerHTML = `<div class="icon-cell">📱</div><div class="num">${d.number}</div>
+                     <div class="meta">${d.status === 'available' ? 'Disponible' : (d.status === 'reserved' ? 'Reservada' : 'Pagada')}</div>`;
+
+    if(d.status !== 'available'){
+      const b = document.createElement('div');
+      b.className = 'buyer';
+      b.textContent = (d.buyerName ? d.buyerName : '');
+      div.appendChild(b);
+    }
+
+    div.addEventListener('click', ()=> onClickBoleta(d));
     grid.appendChild(div);
+
+    if(d.status === 'available') a++;
+    if(d.status === 'reserved') r++;
+    if(d.status === 'paid') p++;
   });
-  stats.available.textContent = cntA;
-  stats.reserved.textContent = cntR;
-  stats.paid.textContent = cntP;
+  cntAvail.textContent = a;
+  cntRes.textContent = r;
+  cntPaid.textContent = p;
 }
 
-/* Listener en tiempo real */
+/* ============================
+  Escucha en tiempo real
+============================ */
 function startRealtime(){
-  numbersCol.orderBy('number').onSnapshot(snapshot=>{
-    renderGrid(snapshot.docs);
+  col.orderBy('number').onSnapshot(snapshot=>{
+    render(snapshot.docs);
   }, err=>{
     console.error('Snapshot error', err);
+    alert('Error de conexión con la base de datos. Revisa consola.');
   });
 }
 
-/* Click en número */
-async function onNumberClick(num,data){
-  selectedNumber = num;
-  // si admin está activo, abrir panel admin para ver/editar
-  if(isAdminMode){
-    const action = prompt(`Admin: numero ${num}\nEstado: ${data.status}\n1=Marcar PAGADO\n2=Cancelar reserva\n3=Ver detalles\nElige:`, '3');
-    if(action==='1') return markPaidAdmin(num);
-    if(action==='2') return cancelReservationAdmin(num);
-    if(action==='3') return alert(`Número ${num}\nEstado: ${data.status}\nComprador: ${data.buyerName || '-'}\nTel: ${data.buyerPhone || '-'}`);
-    return;
-  }
-
-  // si disponible -> abrir modal para reservar
-  if(data.status === 'available'){
-    selNumberDesc.textContent = `Vas a reservar el número ${num}`;
-    inpName.value = '';
-    inpPhone.value = '';
-    showModal(true);
-    return;
-  }
-
-  // si reservado o pagado -> mostrar mensaje (no puede comprar)
-  if(data.status === 'reserved'){
-    alert(`El número ${num} ya está reservado por ${data.buyerName || 'otro usuario'}.`);
-  } else if(data.status === 'paid'){
-    alert(`El número ${num} ya está PAGADO.`);
-  }
+/* ============================
+  Click en boleta
+============================ */
+function onClickBoleta(data){
+  selected = data.number;
+  modalTitle.textContent = `Boleta ${selected}`;
+  modalNumberDesc.textContent = `Estado: ${data.status.toUpperCase()}`;
+  // rellenar campos si ya hay datos
+  inpName.value = data.buyerName || '';
+  inpAddress.value = data.buyerAddress || '';
+  inpPhone.value = data.buyerPhone || '';
+  inpPaid.checked = (data.status === 'paid');
+  showModal(true);
 }
 
-/* Mostrar / ocultar modal */
+/* ============================
+  Mostrar / ocultar modal
+============================ */
 function showModal(show){
   modal.style.display = show ? 'flex' : 'none';
 }
 
-/* Confirmar reserva -> usamos transacción para evitar dobles reservas */
-btnConfirm.addEventListener('click', async ()=>{
+/* ============================
+  Guardar reserva / actualizar con transacción
+============================ */
+btnSave.addEventListener('click', async ()=>{
   const name = inpName.value.trim();
+  const address = inpAddress.value.trim();
   const phone = inpPhone.value.trim();
-  if(!name){ alert('Ingresa tu nombre'); return; }
-  const docRef = numbersCol.doc(selectedNumber);
+  const paid = inpPaid.checked;
+
+  if(!name){
+    alert('Ingresa nombre y apellidos');
+    return;
+  }
+  const docRef = col.doc(selected);
   try{
     await db.runTransaction(async (t)=>{
       const doc = await t.get(docRef);
       if(!doc.exists) throw 'Documento no existe';
-      const status = doc.data().status;
-      if(status !== 'available') throw 'El número ya fue reservado por otra persona.';
-      t.update(docRef, {
-        status: 'reserved',
-        buyerName: name,
-        buyerPhone: phone,
-        reservedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      const current = doc.data();
+      // Si está available => allow set reserved/paid
+      // If already paid and someone else edits, we allow update but keep logic simple:
+      if(current.status === 'available'){
+        // if user checked paid -> mark paid
+        const newStatus = paid ? 'paid' : 'reserved';
+        t.update(docRef, {
+          status: newStatus,
+          buyerName: name,
+          buyerAddress: address,
+          buyerPhone: phone,
+          reservedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          paidAt: paid ? firebase.firestore.FieldValue.serverTimestamp() : null
+        });
+      } else {
+        // if it's reserved or paid, allow updating buyer data and toggle paid flag
+        const newStatus = paid ? 'paid' : 'reserved';
+        t.update(docRef, {
+          status: newStatus,
+          buyerName: name,
+          buyerAddress: address,
+          buyerPhone: phone,
+          paidAt: paid ? firebase.firestore.FieldValue.serverTimestamp() : null
+        });
+      }
     });
     showModal(false);
-    // preparar mensaje WhatsApp
-    const msg = encodeURIComponent(`Hola, he reservado el número ${selectedNumber} en la rifa (Lotería Medellín 31-Oct). Mi nombre: ${name}.`);
-    waLink.href = `https://wa.me/?text=${msg}`;
-    alert('Número reservado. Contacta a los responsables para confirmar y realizar el pago.');
+    // preparar enlace whatsapp con mensaje
+    const msg = encodeURIComponent(`Hola, acabo de reservar la boleta ${selected} en la Rifa (Lotería Medellín 31-Oct). Mi nombre: ${name}.`);
+    waTemplate.href = `https://wa.me/?text=${msg}`;
+    alert('Datos guardados correctamente.');
   }catch(e){
-    alert('No se pudo reservar: ' + e);
-    console.error(e);
+    console.error('Transacción fallo', e);
+    alert('No se pudo guardar. Intenta de nuevo. ' + e);
     showModal(false);
   }
 });
 
-/* Cancelar modal */
+/* cancelar */
 btnCancel.addEventListener('click', ()=> showModal(false));
 
-/* Admin toggle (solicita password) */
-document.getElementById('btnAdminToggle').addEventListener('click', async ()=>{
-  const pass = prompt('Ingrese contraseña ADMIN:');
-  if(pass === ADMIN_PASSWORD){
-    isAdminMode = !isAdminMode;
-    alert('Modo ADMIN ' + (isAdminMode ? 'ACTIVADO' : 'DESACTIVADO'));
-  } else {
-    alert('Contraseña incorrecta');
+/* ============================
+  Exportar CSV
+============================ */
+btnExport.addEventListener('click', async ()=>{
+  try{
+    const snap = await col.orderBy('number').get();
+    const rows = [['number','status','buyerName','buyerAddress','buyerPhone','reservedAt','paidAt']];
+    snap.forEach(d=>{
+      const v = d.data();
+      rows.push([
+        v.number,
+        v.status,
+        v.buyerName || '',
+        v.buyerAddress || '',
+        v.buyerPhone || '',
+        v.reservedAt ? v.reservedAt.toDate().toLocaleString() : '',
+        v.paidAt ? v.paidAt.toDate().toLocaleString() : ''
+      ]);
+    });
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'boletas_rifa.csv'; a.click(); URL.revokeObjectURL(url);
+  }catch(e){
+    console.error(e); alert('Error exportando CSV: ' + e);
   }
 });
 
-/* Admin: marcar pagado */
-async function markPaidAdmin(num){
-  const docRef = numbersCol.doc(num);
-  try{
-    await db.runTransaction(async (t)=>{
-      const doc = await t.get(docRef);
-      if(!doc.exists) throw 'No existe';
-      t.update(docRef, {
-        status: 'paid',
-        paidAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-    });
-    alert('Marcado como PAGADO');
-  }catch(e){
-    alert('Error: ' + e);
-  }
-}
-
-/* Admin: cancelar reserva (devolver a available) */
-async function cancelReservationAdmin(num){
-  const confirmDelete = confirm('¿Confirmas cancelar la reserva y dejar disponible el número ' + num + '?');
-  if(!confirmDelete) return;
-  const docRef = numbersCol.doc(num);
-  try{
-    await docRef.update({
-      status: 'available',
-      buyerName: '',
-      buyerPhone: '',
-      reservedAt: null,
-      paidAt: null
-    });
-    alert('Reserva cancelada, número disponible.');
-  }catch(e){
-    alert('Error: ' + e);
-  }
-}
-
-/* Exportar CSV (Admin) */
-document.getElementById('btnExport').addEventListener('click', async ()=>{
-  const pass = prompt('Contraseña ADMIN para exportar:');
-  if(pass !== ADMIN_PASSWORD){ alert('Contraseña incorrecta'); return; }
-  const snap = await numbersCol.orderBy('number').get();
-  const rows = [['number','status','buyerName','buyerPhone','reservedAt','paidAt']];
-  snap.forEach(d=>{
-    const v = d.data();
-    rows.push([v.number, v.status, v.buyerName || '', v.buyerPhone || '', v.reservedAt ? v.reservedAt.toDate().toLocaleString() : '', v.paidAt ? v.paidAt.toDate().toLocaleString() : '']);
-  });
-  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob = new Blob([csv], {type:'text/csv'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'rifa_reservas.csv'; a.click();
-  URL.revokeObjectURL(url);
-});
-
-/* Inicializar: crear docs si faltan, luego iniciar realtime */
+/* ============================
+  Inicializar: crear docs si faltan y comenzar realtime
+============================ */
 (async function init(){
   try{
-    await ensureNumbers();
+    await ensureBoletas(); // crea docs si no existen
     startRealtime();
   }catch(e){
     console.error('Init error', e);
-    alert('Error inicializando la rifa. Revisa la consola.');
+    alert('Error inicializando. Revisa consola.');
   }
 })();
-</script>
+
+  </script>
 </body>
 </html>
+
+
